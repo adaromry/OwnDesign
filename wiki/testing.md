@@ -17,6 +17,8 @@ First E2E run needs `uv run playwright install chromium`. Integration and E2E te
 | `backend/tests/test_geometry.py` | unit, edge | geometry validation: bounds, duplicates, openings outside walls |
 | `backend/tests/test_api.py` | integration, edge | auth, studios, invites, projects, versions, isolation, quotas, 413 on chunked upload, studio activity (members only) |
 | `backend/tests/test_e2e.py` | end to end, edge | client journey (portal, wizard, editor, sign-up, save, reload); designer journey (studio dashboard metrics, invite, project cards, search, activity, edit a client's project); portal entry points (personal invite, blank canvas, invalid links, markup and long names) |
+| `backend/tests/test_settings.py` | unit, edge | a settings error names the missing field and prints no configured value |
+| `backend/tests/test_deployed.py` | end to end, edge | a deployed environment: health, envelope 404, CORS, 413 through the proxy, served `config.js`, headers, console errors, sign-up to saved plan; skipped unless `DEPLOYED_SITE` and `DEPLOYED_API` are set ([deployment.md](deployment.md)) |
 | `frontend/tests/plan.test.js` | unit | plan functions: add, move, remove, undo, rooms from the wizard |
 | `frontend/tests/studio.test.js` | unit, edge | dashboard metrics, activity sentences, project filter |
 | `frontend/tests/plan3d.test.js` | unit, edge | 3D wall boxes, doors, windows, overlapping walls, collision, sharp corners, oversized plans |
@@ -53,6 +55,10 @@ the environment ("not allowed to deploy to ci"), with no step run; with the secr
 failed in its first step. Not yet seen: a green `backend` run. It waits for the CI secret key.
 
 ## Last result
+
+2026-11-30, in the fork, `c479071`: backend 105 passed and 8 skipped (the deployed suite), frontend 57 passed,
+locally against the fork's Supabase project. `test_deployed.py` against `dev`: 8 passed. Not run against
+`production`, which is down.
 
 2026-11-26, after merging pull requests #9, #8 and #14: backend 100 passed (9 browser tests; the guest journey
 now also walks in 3D), frontend 57 passed, locally. On GitHub: `frontend` green, `backend` not yet run to the

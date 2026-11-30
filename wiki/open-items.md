@@ -63,8 +63,16 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 
 See [deployment](deployment.md).
 
-- **A separate Supabase project for production.** Both Railway environments use the dev project, which
-  CI and local runs also write to. No real users before this is done; it comes with email confirmation, SMTP
+- **Production is down in the fork.** The frontend service needs the settings `dev` has (builder `DOCKERFILE`,
+  no build command, health check `/`, no `RAILPACK_SPA_OUTPUT_DIR`), the fork's `main` needs the upstream
+  commits and the fixes, and both services need a redeploy. Each is a production change and needs the owner.
+- **Region.** All four instances are in US West; move them to EU West.
+- **One shared Supabase secret key** serves local runs and both Railway environments. Create one per
+  environment and one for CI, typed into the dashboards by the owner, then revoke the shared one.
+- **`OPENAI_API_KEY` is not set.** The owner decided on `dev` only.
+- **Supabase project name.** The owner wants it called `OwnDesign`; the CLI cannot rename it (dashboard).
+- **A separate Supabase project for production.** Both Railway environments use the same project, which
+  local runs also write to. No real users before this is done; it comes with email confirmation, SMTP
   and the deployed URLs (exact, no wildcards) in `supabase/config.toml`, which today lists localhost only.
 - **"Wait for CI" is off**, so a push to `dev` or `main` deploys untested code. Turn it on once the CI
   `backend` job is green, and protect `main`.
@@ -75,7 +83,7 @@ See [deployment](deployment.md).
 
 ## CI
 
-- **The CI secret key is not set yet**, so `backend` fails in its first step. The user creates a secret key named `ci` in Supabase and stores it as `SUPABASE_SECRET_KEY` in the environment `ci`.
+- **The CI secret key is not set yet**, so `backend` fails in its first step. The user creates a secret key named `ci` in Supabase and stores it as `SUPABASE_SECRET_KEY` in the environment `ci`. In the fork the environment `ci` and its three values still have to be set up, restricted to `dev` and `main`.
 - Make the check required on `main` after some stable runs.
 - A separate Supabase project for CI: today CI and local runs share the dev project and delete each other's test accounts.
 - Repository settings: allow-list the three actions and require pinning by hash.

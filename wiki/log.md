@@ -223,3 +223,27 @@ the production frontend refused). On `production` after the merge: frontend 200 
 pointing at the production backend, backend `/health` 200. Not done yet: sign-in and data in a browser on the
 deployed site, and a protected route without a token; both wait for the user's Supabase and OpenAI values.
 Pages: [deployment](deployment.md), [testing](testing.md).
+
+## [2026-11-30] infra | Fork: Supabase project, Railway project, branches synced
+In the fork. A new Supabase project (Frankfurt) was created at the owner's request; the six migrations and the
+auth settings of `supabase/config.toml` were applied. A Railway project `atelier` with `dev` and `production`
+was created; the Supabase values were loaded into its services from `backend/.env` through standard input.
+`main` and `dev` were brought to the upstream's commits locally; `dev` was pushed, `main` was not. The project
+model changed to Sonnet 5.5 (`60e9dc0`). In `dev` the frontend service moved to the Dockerfile builder with no
+build command and health check `/`, which ended the `Missing script: "build"` failure. Renaming the Supabase
+project and changing `production` are not done. Pages: [deployment](deployment.md), [decisions](decisions.md),
+[open-items](open-items.md).
+
+## [2026-11-30] build | Envelope for routing errors, no values in settings errors
+Unknown routes and wrong methods answered `{"detail": ...}`; they now use the response envelope (`6bac138`).
+A missing setting printed other configured values into the startup log; input is now hidden (`c479071`). Both
+test first. Added `test_deployed.py` (`f451b96`). Pages: [testing](testing.md).
+
+## [2026-11-30] test | Fork: suites and deployed `dev`
+Backend 105 passed, 8 skipped; frontend 57 passed. `test_deployed.py` against `dev`: first run 7 passed, 1
+failed (the 404 envelope, fixed above); after redeploying, 8 passed. Pages: [testing](testing.md).
+
+## [2026-11-30] security | Review of the fork's `dev` against `origin/main`
+`security-review` with a general-purpose reviewer (the named security agent is not installed here): no high or
+medium finding. It ran after `dev` had already been pushed once at `f451b96`, and before the push of
+`c479071`. Pages: [open-items](open-items.md).

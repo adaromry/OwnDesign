@@ -19,6 +19,15 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **A separate Supabase secret key for CI**, created and entered by the user, so it can be revoked without breaking local work.
 - **The CI check reports only.** No branch protection for now.
 
+## By the fork's owner (2026-11-30)
+
+The decisions above about Railway and Supabase were made for the upstream repository. For this fork:
+
+- **Its own Railway project and Supabase project.** The Supabase project is new, in Frankfurt, shared by both
+  Railway environments for now; it is to be named `OwnDesign` like the repository.
+- **`OPENAI_API_KEY` in `dev` only.**
+- **Follow the upstream's branches**; `realtime-consultant` is not merged yet.
+
 ## By Claude (open to change)
 
 - **FastAPI**, managed with `uv`; **no-build frontend** with plain ES modules. Smallest stack that meets the PRD's "Python backend, HTML/CSS frontend".
