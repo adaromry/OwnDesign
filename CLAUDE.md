@@ -34,10 +34,10 @@ Talk to the user in Hebrew. Code, UI text, docs and commit messages are in Engli
 
 ## Model
 
-Everything runs on **Fable 5.2** (`claude-fable-5-2`).
+Everything runs on **Sonnet 5.5** (`claude-sonnet-5-5`).
 
 - Main session: pinned in `.claude/settings.json`.
-- Subagents: always pass `model: "fable"` when spawning, even when the agent's own definition names
+- Subagents: always pass `model: "sonnet"` when spawning, even when the agent's own definition names
   another model.
 
 ## Subagents
