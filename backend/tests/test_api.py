@@ -42,6 +42,24 @@ def test_health(api):
     assert api.get("/health").json() == {"success": True, "data": {"status": "ok"}, "error": None}
 
 
+@pytest.mark.parametrize(
+    ("method", "path", "status"),
+    [
+        ("GET", "/v1/no-such-route", 404),
+        ("GET", "/", 404),
+        ("GET", "/v1/studios/../../etc/passwd", 404),
+        ("DELETE", "/health", 405),  # a known path with the wrong method
+    ],
+)
+def test_routing_errors_use_the_envelope(api, method, path, status):
+    # Raised by the router (Starlette), not by a route, so they bypass FastAPI's HTTPException handler.
+    response = api.request(method, path)
+    assert response.status_code == status
+    body = response.json()
+    assert body["success"] is False and body["data"] is None and body["error"]
+    assert "detail" not in body
+
+
 @pytest.mark.parametrize("headers", [{}, {"Authorization": "Bearer not-a-token"}])
 def test_requires_valid_session(api, headers):
     for path in ("/v1/me", "/v1/projects"):

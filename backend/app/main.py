@@ -4,6 +4,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.db import settings
 from app.responses import fail, ok
@@ -60,9 +61,9 @@ class BodyLimit:
 app.add_middleware(BodyLimit)
 
 
-@app.exception_handler(HTTPException)
-async def http_error(_: Request, error: HTTPException):
-    return JSONResponse(fail(str(error.detail)), status_code=error.status_code)
+@app.exception_handler(StarletteHTTPException)  # the base class: also the router's own 404 and 405
+async def http_error(_: Request, error: StarletteHTTPException):
+    return JSONResponse(fail(str(error.detail)), status_code=error.status_code, headers=error.headers)
 
 
 @app.exception_handler(RequestValidationError)
